@@ -1,0 +1,322 @@
+<!doctype html>
+<!--
+  Temporary "coming soon" front page for the bare pocketrankings.com domain.
+  Why it exists: the apex domain had no site at all, which looks like parked or
+  throwaway infrastructure to DNS security filters. This page gives the domain a
+  real, legitimate presence until the full marketing site (pricing, checkout)
+  is built in this repo. It is fully static and self-contained (no external
+  fonts, images, scripts, trackers or forms) so it can be served by a plain
+  static file server.
+
+  Layout deliberately mirrors PoolLeagueWeb's app shell so the family feels
+  like one product (PLATFORM_AGENTS.md 6.2): 250px dark left sidebar with
+  brand mark, 46px rounded nav rows and a full-width Sign in button at the
+  bottom; a mobile top bar (Menu / title / Sign in) under 900px; main column
+  with an eyebrow + 42px H1 page header, a rounded hero card, an
+  "at a glance" section card of tinted tiles, and white 16px-radius cards.
+  Section ideas borrowed from other pool platforms (APA, CueScore,
+  DigitalPool): product status, game tags, "built for" audiences, "home of".
+
+  BRANDING IS NOT DECIDED. The logo mark, hero artwork, icons, contact method
+  and legal links are dashed .ph placeholders, and the colors are neutral
+  stand-ins. Token names match PoolLeagueWeb's site.css (--color-*) so a chosen
+  palette, or League's own theme, can be dropped in without touching markup.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Rankings — Pool League &amp; Tournament Software</title>
+  <meta name="description" content="Pocket Rankings runs pool leagues today, with schedules, live score sheets and standings. Tournaments and player profiles are coming soon.">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      /* Placeholder palette (neutral) using League's token names. */
+      --color-page-background: #f6f7f8; --color-surface: #fff; --color-surface-muted: #eef0f2;
+      --color-sidebar: #2b3440; --color-sidebar-hover: #36414f;
+      --color-sidebar-active: #e7ebf0; --color-sidebar-active-text: #2b3440;
+      --color-sidebar-text: #f5f7fa; --color-sidebar-muted: #c3cbd5;
+      --color-text-primary: #1d2228; --color-text-secondary: #545d68;
+      --color-border: #dde2e7; --color-primary: #3d4a5c; --color-on-primary: #fff;
+      --color-focus-ring: #2f6fd6; --shadow-card: 0 2px 10px rgba(20, 28, 38, .10);
+      --tint-1: rgba(61, 74, 92, .10); --tint-2: rgba(91, 107, 128, .12); --tint-3: rgba(120, 132, 148, .12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-page-background: #0f1216; --color-surface: #171b21; --color-surface-muted: #20262e;
+        --color-sidebar: #0b0e12; --color-sidebar-hover: #1b2129;
+        --color-sidebar-active: #2a323d; --color-sidebar-active-text: #f2f4f7;
+        --color-sidebar-text: #f2f4f7; --color-sidebar-muted: #a9b2bd;
+        --color-text-primary: #eef1f4; --color-text-secondary: #a9b2bd;
+        --color-border: #2e3540; --color-primary: #a9b6c8; --color-on-primary: #11151a;
+        --color-focus-ring: #7aa7f0; --shadow-card: 0 2px 10px rgba(0, 0, 0, .35);
+        --tint-1: rgba(169, 182, 200, .10); --tint-2: rgba(141, 156, 176, .12); --tint-3: rgba(120, 132, 148, .14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--color-page-background); color: var(--color-text-primary);
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    a { color: var(--color-primary); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+    .skip-link { position: absolute; left: -999px; }
+    .skip-link:focus { left: 12px; top: 12px; z-index: 20; background: var(--color-surface); padding: 8px 12px; border-radius: 8px; }
+
+    /* Dashed placeholder for undecided branding. */
+    .ph {
+      border: 2px dashed currentColor; border-radius: 12px; opacity: .7;
+      display: grid; place-items: center; text-align: center;
+      font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    }
+
+    /* App shell: same proportions as League (_Layout: .app-shell / .side-nav / .main-column). */
+    .app-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+    .side-nav {
+      background: var(--color-sidebar); color: var(--color-sidebar-text);
+      padding: 22px 16px; display: flex; flex-direction: column; gap: 6px;
+      position: sticky; top: 0; height: 100vh; box-shadow: 2px 0 22px rgba(0,0,0,.2);
+    }
+    .side-brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 20px; text-decoration: none; color: inherit; }
+    .brand-mark { width: 42px; height: 42px; flex: none; font-size: .5rem; border-radius: 14px; color: var(--color-sidebar-muted); }
+    .brand-copy { display: grid; font-size: 13px; color: var(--color-sidebar-muted); line-height: 1.3; }
+    .brand-copy strong { color: var(--color-sidebar-text); font-size: 16px; }
+    .nav-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--color-sidebar-muted); padding: 10px 12px 4px; }
+    .side-nav a.nav-row {
+      display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border-radius: 12px;
+      color: var(--color-sidebar-text); text-decoration: none; font-size: 14px; font-weight: 700;
+    }
+    .side-nav a.nav-row:hover { background: var(--color-sidebar-hover); }
+    .side-nav a.nav-row.active { background: var(--color-sidebar-active); color: var(--color-sidebar-active-text); }
+    .nav-row .soon-tag { margin-left: auto; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+    .nav-dot { width: 18px; height: 18px; border: 2px dashed currentColor; border-radius: 6px; opacity: .6; flex: none; }
+    .side-account { margin-top: auto; }
+    .button-link {
+      display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px;
+      border-radius: 12px; font-weight: 800; text-decoration: none;
+      background: var(--color-primary); color: var(--color-on-primary); border: 1px solid var(--color-primary);
+    }
+    .side-account .button-link { background: transparent; color: var(--color-sidebar-muted); border: 1px dashed var(--color-sidebar-muted); cursor: default; }
+
+    /* Mobile top bar (League: .mobile-topbar with Menu / title / Sign in). */
+    .mobile-topbar { display: none; }
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .side-nav { display: none; }
+      .mobile-topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        position: sticky; top: 0; z-index: 10; padding: 10px 14px;
+        background: var(--color-sidebar); color: var(--color-sidebar-text);
+      }
+      .mobile-topbar strong { font-size: 1rem; }
+      .mobile-menu summary, .mobile-signin {
+        list-style: none; cursor: pointer; padding: 8px 12px; border-radius: 10px; font-weight: 800; font-size: .95rem;
+        background: var(--color-sidebar-active); color: var(--color-sidebar-active-text); min-height: 40px; display: flex; align-items: center;
+      }
+      .mobile-menu summary::-webkit-details-marker { display: none; }
+      .mobile-menu[open] .mobile-panel {
+        position: absolute; left: 0; right: 0; top: 100%; background: var(--color-sidebar); padding: 8px 14px 14px;
+        display: grid; gap: 4px; box-shadow: 0 10px 20px rgba(0,0,0,.25);
+      }
+      .mobile-panel a { color: var(--color-sidebar-text); text-decoration: none; font-weight: 700; padding: 12px; border-radius: 10px; }
+      .mobile-panel a:hover { background: var(--color-sidebar-hover); }
+      .mobile-signin { opacity: .75; cursor: default; }
+    }
+
+    /* Main column */
+    main { padding: 32px 24px 48px; }
+    .content { max-width: 1000px; margin: 0 auto; display: grid; gap: 24px; }
+    .eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; color: var(--color-primary); }
+    h1 { font-size: clamp(30px, 4.5vw, 42px); line-height: 1.1; margin: 0 0 8px; }
+    h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.15; margin: 0 0 6px; }
+    h3 { margin: 0; font-size: 1.1rem; }
+    .page-header p:last-child { margin: 0; color: var(--color-text-secondary); max-width: 62ch; }
+
+    .card {
+      background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px;
+      box-shadow: var(--shadow-card); padding: 22px 24px;
+    }
+    .hero-card { padding: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .hero-copy { padding: 28px; display: grid; align-content: center; gap: 14px; }
+    .hero-copy p { margin: 0; color: var(--color-text-secondary); }
+    .hero-art { margin: 14px; min-height: 240px; color: var(--color-text-secondary); }
+    @media (max-width: 720px) { .hero-card { grid-template-columns: 1fr; } .hero-art { min-height: 180px; } }
+    .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+    .secondary-button {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 12px; font-weight: 800;
+      text-decoration: none; color: var(--color-primary); border: 1px solid var(--color-border); background: var(--color-surface);
+    }
+    .ctas .button-link { display: inline-flex; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .tags li { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--color-surface-muted); color: var(--color-text-secondary); }
+
+    /* "At a glance" tiles (League: .player-first-card, 12px radius, tinted corner). */
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px; margin-bottom: 16px; }
+    .section-head p { margin: 0; color: var(--color-text-secondary); font-size: .9rem; }
+    .tile-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .tile {
+      border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
+      background: radial-gradient(circle at 100% 0%, var(--tint-1), transparent 60%), var(--color-surface);
+      color: inherit; text-decoration: none;
+    }
+    .tile:nth-child(2) { background: radial-gradient(circle at 100% 0%, var(--tint-2), transparent 60%), var(--color-surface); }
+    .tile:nth-child(3) { background: radial-gradient(circle at 100% 0%, var(--tint-3), transparent 60%), var(--color-surface); }
+    a.tile:hover { border-color: var(--color-primary); }
+    .tile-top { display: flex; justify-content: space-between; align-items: center; }
+    .icon-ph { width: 40px; height: 40px; font-size: .5rem; border-radius: 10px; color: var(--color-text-secondary); }
+    .tile p { margin: 0; color: var(--color-text-secondary); font-size: .95rem; }
+    .tile ul { margin: 0; padding-left: 18px; color: var(--color-text-secondary); font-size: .92rem; }
+    .tile .more { margin-top: auto; font-weight: 700; color: var(--color-primary); }
+    /* Status chips reuse League's success / attention status colors. */
+    .status { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .live { background: #e5f3ec; color: #1e513e; border: 1px solid #6d9b86; }
+    .soon { background: #fff3d7; color: #634200; border: 1px solid #b88219; }
+
+    .two-col { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .audience { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .audience li { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--color-surface-muted); }
+    .audience span { color: var(--color-text-secondary); font-size: .93rem; }
+    .home-of { display: flex; align-items: center; gap: 14px; margin: 12px 0 16px; }
+    .league-ph { width: 64px; height: 64px; font-size: .5rem; color: var(--color-text-secondary); flex: none; }
+    .home-of span { display: block; color: var(--color-text-secondary); font-size: .93rem; }
+    .contact-ph { min-height: 56px; color: var(--color-text-secondary); margin-top: 14px; }
+
+    .site-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; color: var(--color-text-secondary); font-size: .88rem; padding-top: 8px; }
+    .tbd { border-bottom: 1px dashed currentColor; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="Pocket Rankings">
+      <a class="side-brand" href="#top">
+        <span class="ph brand-mark" role="img" aria-label="Logo placeholder">Logo</span>
+        <span class="brand-copy"><strong>Pocket Rankings</strong>Pool league &amp; tournament tools</span>
+      </a>
+      <span class="nav-label">Explore</span>
+      <a class="nav-row active" href="#top" aria-current="page"><span class="nav-dot" aria-hidden="true"></span>Home</a>
+      <a class="nav-row" href="#products"><span class="nav-dot" aria-hidden="true"></span>Products</a>
+      <a class="nav-row" href="#who"><span class="nav-dot" aria-hidden="true"></span>Who it's for</a>
+      <a class="nav-row" href="#contact"><span class="nav-dot" aria-hidden="true"></span>Bring your league</a>
+      <span class="nav-label">Leagues</span>
+      <a class="nav-row" href="https://blair8.pocketrankings.com/"><span class="nav-dot" aria-hidden="true"></span>Blair 8 Ball League</a>
+      <div class="side-account">
+        <span class="button-link" title="Pocket Rankings Account is coming soon">Sign in · coming soon</span>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="mobile-topbar">
+        <details class="mobile-menu">
+          <summary>Menu</summary>
+          <nav class="mobile-panel" aria-label="Pocket Rankings">
+            <a href="#top">Home</a>
+            <a href="#products">Products</a>
+            <a href="#who">Who it's for</a>
+            <a href="#contact">Bring your league</a>
+            <a href="https://blair8.pocketrankings.com/">Blair 8 Ball League</a>
+          </nav>
+        </details>
+        <strong>Pocket Rankings</strong>
+        <span class="mobile-signin" title="Coming soon">Sign in</span>
+      </header>
+
+      <main id="main">
+        <div class="content" id="top">
+          <div class="page-header">
+            <p class="eyebrow">Coming soon</p>
+            <h1>Pocket Rankings</h1>
+            <p>Pool league, tournament and player tools in one family. Leagues are running today; more is on the way.</p>
+          </div>
+
+          <section class="card hero-card" aria-label="Introduction">
+            <div class="hero-copy">
+              <h2>League night, simplified.</h2>
+              <p>Schedules, live score sheets on your phone, and standings that update as soon as a match is final.</p>
+              <ul class="tags" aria-label="Supported play">
+                <li>8-Ball</li><li>Team leagues</li><li>Handicapped play</li><li>9-Ball — planned</li>
+              </ul>
+              <div class="ctas">
+                <a class="button-link" href="https://blair8.pocketrankings.com/">Go to the Blair 8 Ball League</a>
+                <a class="secondary-button" href="#products">See what's coming</a>
+              </div>
+            </div>
+            <div class="ph hero-art" role="img" aria-label="Hero artwork placeholder">Hero artwork / app screenshot<br>to be decided</div>
+          </section>
+
+          <section class="card" id="products" aria-labelledby="products-title">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Products</p>
+                <h2 id="products-title">At a glance</h2>
+              </div>
+              <p>One sign-in and one player record across all of them, as they come online.</p>
+            </div>
+            <div class="tile-grid">
+              <a class="tile" href="https://blair8.pocketrankings.com/">
+                <div class="tile-top"><span class="ph icon-ph" aria-hidden="true">Icon</span><span class="status live">Live now</span></div>
+                <h3>League</h3>
+                <ul>
+                  <li>Season schedules and rosters</li>
+                  <li>Captains keep score on their phones</li>
+                  <li>Live standings and weekly performance</li>
+                  <li>Officer tools with a full audit trail</li>
+                </ul>
+                <span class="more">Visit the league site →</span>
+              </a>
+              <div class="tile">
+                <div class="tile-top"><span class="ph icon-ph" aria-hidden="true">Icon</span><span class="status soon">Coming soon</span></div>
+                <h3>Tournaments</h3>
+                <ul>
+                  <li>Online registration</li>
+                  <li>Brackets that update as matches finish</li>
+                  <li>Live display for the room</li>
+                  <li>Published results</li>
+                </ul>
+              </div>
+              <div class="tile">
+                <div class="tile-top"><span class="ph icon-ph" aria-hidden="true">Icon</span><span class="status soon">Coming soon</span></div>
+                <h3>Player Profiles</h3>
+                <ul>
+                  <li>One profile across leagues and events</li>
+                  <li>Your results and achievements</li>
+                  <li>You control what's public</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <div class="two-col">
+            <section class="card" id="who" aria-labelledby="who-title">
+              <p class="eyebrow">Who it's for</p>
+              <h2 id="who-title">Everyone at the table</h2>
+              <ul class="audience">
+                <li><strong>Players</strong><span>Your schedule, your team's standing and your own results — no app to install.</span></li>
+                <li><strong>Captains &amp; officers</strong><span>Enter scores during the match, approve score sheets, and manage rosters and seasons.</span></li>
+                <li><strong>Venues &amp; league operators</strong><span>Give your league a professional home online.</span></li>
+              </ul>
+            </section>
+
+            <section class="card" id="contact" aria-labelledby="contact-title">
+              <p class="eyebrow">Bring your league</p>
+              <h2 id="contact-title">Home of</h2>
+              <div class="home-of">
+                <span class="ph league-ph" role="img" aria-label="League logo placeholder">League logo</span>
+                <div><strong>Blair 8 Ball League</strong><span>Running live on Pocket Rankings</span></div>
+              </div>
+              <p style="margin:0;color:var(--color-text-secondary)">We're getting ready to welcome new leagues. Pricing and sign-up are coming soon.</p>
+              <div class="ph contact-ph" role="img" aria-label="Contact method placeholder">Contact method — to be decided</div>
+            </section>
+          </div>
+
+          <footer class="site-legal">
+            <span>© 2026 Pocket Rankings LLC</span>
+            <span><span class="tbd" title="Placeholder — policy to be written">Privacy policy (TBD)</span> · <span class="tbd" title="Placeholder — terms to be written">Terms of service (TBD)</span></span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
