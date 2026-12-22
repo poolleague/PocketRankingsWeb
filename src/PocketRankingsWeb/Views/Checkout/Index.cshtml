@@ -1,0 +1,21 @@
+@model CheckoutInput
+@{ViewData["Title"]="Preview Tournament plan";ViewData["Description"]="Preview the introductory Tournament organizer plan and optional coupon entry.";}
+<section class="container page-section checkout-grid">
+    <div><a href="/pricing" class="back-link">← Back to pricing</a><h1>Preview your plan</h1><p class="lede">Paid Tournament subscriptions are being prepared. You can review the introductory plan now; no payment is collected.</p>
+        <form method="post" asp-controller="Checkout" asp-action="Preview" class="panel checkout-form">
+            @if(!ViewData.ModelState.IsValid){
+                <div class="validation" role="alert"><ul>
+                @foreach(var error in ViewData.ModelState.Values.SelectMany(value=>value.Errors)){
+                    <li>@error.ErrorMessage</li>
+                }
+                </ul></div>
+            }
+            <input type="hidden" asp-for="Plan" />
+            <label asp-for="Coupon">Coupon code (optional)</label>
+            <input asp-for="Coupon" maxlength="32" autocomplete="off" placeholder="Enter coupon code" />
+            <span class="supporting">Coupon redemption becomes available when payments are activated.</span>
+            <button class="button" type="submit">Review no-charge checkout <span aria-hidden="true">→</span></button>
+        </form>
+    </div>
+    <aside class="panel order-summary" aria-labelledby="summary"><h2 id="summary">Tournament organizer</h2><dl><div><dt>Introductory monthly plan</dt><dd>@TournamentPlan.PriceLabel</dd></div><div class="total"><dt>Due today</dt><dd>$0.00</dd></div></dl><p class="supporting">Preview only. Activation requires the live billing and provisioning process.</p></aside>
+</section>

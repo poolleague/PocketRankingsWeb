@@ -1,0 +1,9 @@
+name: pocketrankings-web-local
+services:
+  website:
+    build: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    ports:
+      - "127.0.0.1:8084:8080"

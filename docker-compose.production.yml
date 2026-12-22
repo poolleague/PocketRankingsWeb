@@ -1,0 +1,42 @@
+# Independent Website holds no database or entitlement state and attaches only to its approved ingress.
+name: ${COMPOSE_PROJECT_NAME:?Set a unique Website project name}
+services:
+  website:
+    image: ${WEB_IMAGE:?Set the validated immutable Website image reference}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      AllowedHosts: ${DEPLOYMENT_ALLOWED_HOSTS:?Set exact public/Sandbox hostnames}
+      Deployment__InstanceId: ${DEPLOYMENT_INSTANCE_ID:?Set the stable Website instance ID}
+      Deployment__TrustedProxyAddress: ${DEPLOYMENT_TRUSTED_PROXY_ADDRESS:?Set the trusted proxy address}
+      Deployment__DataProtectionKeyRingPath: /var/lib/pocketrankings/keys
+      Deployment__DataProtectionCertificatePath: /run/secrets/pocketrankings/certificates/current.pfx
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - type: bind
+        source: ${DEPLOYMENT_ROOT:?Set a protected directory}/secrets/app
+        target: /run/secrets/pocketrankings/config
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DEPLOYMENT_ROOT:?Set a protected directory}/secrets/certificates
+        target: /run/secrets/pocketrankings/certificates
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DEPLOYMENT_ROOT:?Set a protected directory}/data-protection
+        target: /var/lib/pocketrankings/keys
+        bind:
+          create_host_path: false
+    expose: ["8080"]
+    networks: [app-ingress]
+networks:
+  app-ingress:
+    external: true
+    name: ${DEPLOYMENT_INGRESS_NETWORK:?Set the dedicated approved Website ingress network}

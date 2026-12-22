@@ -1,0 +1,25 @@
+name: Validate Website
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  release-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet restore PocketRankingsWeb.sln
+      - run: dotnet build PocketRankingsWeb.sln -c Release --no-restore
+      - run: dotnet test PocketRankingsWeb.sln -c Release --no-build --no-restore
+      - run: dotnet list PocketRankingsWeb.sln package --vulnerable --include-transitive
+      - run: docker compose config --quiet
+      - name: Verify Production manifest isolation
+        run: |
+          set -o pipefail
+          docker compose --env-file production.env.example -f docker-compose.production.yml config --format json | jq -e 'all(.services[]; ((.ports // []) | length) == 0) and .services.website.read_only == true and .networks["app-ingress"].external == true and (.services | length) == 1'

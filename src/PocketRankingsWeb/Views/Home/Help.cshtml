@@ -1,0 +1,11 @@
+@inject SiteOptions Site
+@{ViewData["Title"]="Help and support";ViewData["Description"]="Get help finding tournaments, accessing your Account and managing organizer listings.";}
+<section class="container page-section reading">
+    <h1>Help &amp; support</h1><p class="lede">Find the right place to manage your access and competition.</p>
+    <div class="help-list">
+        <article class="panel"><h2>Account sign-in</h2><p>Sign in with your Pocket Rankings Account to manage verified email, player access and your installations.</p><a href="@Site.AccountLogin">Sign in</a> <a href="@Site.AccountRecovery">Forgot password</a></article>
+        <article class="panel"><h2>Find a tournament</h2><p>Browse the public catalog and open an installation's website. Registration and schedule details are managed by that Tournament.</p><a href="/tournaments">Tournament directory</a></article>
+        <article class="panel"><h2>Organizer access</h2><p>Use My Tournaments to review the public listing for your ready installations. If subscription access expires, update payment when available or contact support.</p><a href="@Site.AccountTournaments">My Tournaments</a></article>
+        <article class="panel"><h2>Player-data privacy</h2><p>Review your privacy options and request status in your Account.</p><a href="@Site.AccountPrivacy">Account privacy controls</a></article>
+    </div>
+</section>

@@ -1,27 +1,9 @@
 # AGENTS.md — PocketRankingsWeb
 
-This repo inherits every rule in `PLATFORM_AGENTS.md`
-(`PocketRankingsPlatform` repo). This file covers only what's specific to
-Web.
+This repository inherits the shared `PLATFORM_AGENTS.md` rules from PocketRankingsPlatform. Read `docs/CURRENT_RELEASE_HANDOFF.md` before implementation or release decisions. All work stays on a feature branch, and League remains separately owned.
 
-## Scope of this product
+Website owns public marketing, product discovery, pricing and the payment provider abstraction. It does not store or manage Account identity, credits, entitlement, subscription, competition or Player Profile state.
 
-- Marketing/landing pages, pricing page, and checkout UI.
-- Calls Account for entitlement checks; never stores entitlement state
-  itself.
-- Checkout submits through `IPaymentProvider`
-  (PLATFORM_AGENTS.md Section 4) — today, a no-op implementation per
-  Section 3's beta-included-access policy.
+The 0.1.0 development phase is approved for responsive discovery, Account signup/login, a privacy-safe public ready-installation catalog, the $5.99 introductory Tournament organizer offer, and no-charge checkout with coupon entry. Actual coupon redemption, Stripe charges, entitlement grants, provisioning, DNS, persistent Production credentials and promotion require separate approval. No browser-provided origin or amount is trusted; invalid catalog responses fail closed and no-charge checkout never creates paid access.
 
-## Explicitly out of scope here
-
-- No real payment processing until a live provider is explicitly approved
-  (PLATFORM_AGENTS.md Sections 4 and 8).
-- No League/Tournament/Player Profile domain logic — Web only links out to
-  those products once entitlement is confirmed.
-
-## Status
-
-Scaffolding only. No controllers/services/models implemented yet — real
-implementation starts next session, per owner approval, per
-PLATFORM_AGENTS.md Section 8 (Approval Boundaries).
+Use the independent Docker and protected hosting contracts. Keep real secrets and customer data out of logs, source, tests, evidence and external tools. Use fictional fixtures and verified temporary probes only.

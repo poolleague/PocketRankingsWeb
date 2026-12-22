@@ -1,19 +1,13 @@
-# Pocket Rankings — Web
+# Pocket Rankings — Website
 
-Public marketing site and paywall for the Pocket Rankings platform. This
-is the front door: pricing, plan info, and checkout, gating access to
-League, Tournament, and Player Profile.
+Independent public front door for Pocket Rankings. Visitors can discover Tournament installations explicitly listed by their Owners, browse to Player Profile, visit the existing Blair 8 Ball League, or create/sign in to an Account. The Website owns no player credentials, entitlement, competition data or payment records.
 
-Checkout is real UI wired to a real code path, but currently terminates in
-a no-op payment provider — see `PocketRankingsPlatform/PLATFORM_AGENTS.md`
-Section 4. No live charges happen from this repo today.
+The Tournament organizer introductory offer is $5.99 per month. Checkout is an explicit no-charge preview behind `IPaymentProvider`, with optional coupon entry; coupon redemption, subscription activation and installation provisioning remain separate approved phases.
 
-## Structure
+## Run locally
 
-Matches `PoolLeagueWeb`'s layout: the actual project lives under
-`src/PocketRankingsWeb/`, with `docs/` and `tests/` at repo root.
+From the repository root, run `dotnet run --project src/PocketRankingsWeb` or `docker compose up --build` for a loopback-only Development instance. Default product origins are the proposed Pocket Rankings public names; the catalog displays an unavailable state until its configured Account endpoint is reachable.
 
-## Status
+Production hosting uses a protected mounted encrypted antiforgery key ring, exact trusted proxy and hostname allowlist, non-root immutable Website image, dedicated app-only ingress and no published app port. There is no Website database because this phase persists no customer or entitlement state. See [hosting](docs/PRODUCTION_HOSTING.md), [testing](docs/TESTING.md) and [release handoff](docs/CURRENT_RELEASE_HANDOFF.md).
 
-Scaffolding only — no runtime code yet. See `AGENTS.md` for repo-specific
-rules; platform-wide rules live in `PocketRankingsPlatform`.
+The original coming-soon page remains in Git history. The generated billiards photograph is an original decorative asset, optimized locally as WebP with no external fonts or image requests.

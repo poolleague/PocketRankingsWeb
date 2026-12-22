@@ -1,0 +1,7 @@
+@inject SiteOptions Site
+@{ViewData["Title"]="Privacy";ViewData["Description"]="Find Pocket Rankings Account privacy and player-data controls.";}
+<section class="container page-section reading">
+    <h1>Privacy &amp; player data</h1><p class="lede">Your Account manages your identity and verified email. Player Profile and Tournament retain their own competition and player data.</p>
+    <section class="panel"><h2>Account privacy controls</h2><p>You can review your email access and request permanent player-data erasure in Account. The request is tracked until the required products confirm completion. Retained competition history is anonymized according to the established player-data process.</p><a class="button" href="@Site.AccountPrivacy">Open Account privacy controls</a></section>
+    <section class="panel"><h2>Website access</h2><p>This website provides public discovery, product links and a no-charge plan preview. Sign-in and email verification are handled directly by Pocket Rankings Account.</p><a href="@Site.AccountEmail">Manage verified email</a></section>
+</section>
