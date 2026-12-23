@@ -14,7 +14,7 @@
         <div class="result-heading"><h2>Available installations</h2><span>@Model.Entries.Count listings on this page</span></div>
         <div class="directory-grid">
         @foreach(var item in Model.Entries){
-            <article class="directory-card"><div class="room-mark" aria-hidden="true">8</div><div><h3>@item.DisplayName</h3><p class="room-url">@(item.Slug+"."+Site.TournamentDomain)</p></div><a class="text-action" href="@item.Url" aria-label="Open @item.DisplayName">Open tournament site <span aria-hidden="true">→</span></a></article>
+            <article class="directory-card"><div class="room-mark" aria-hidden="true">8</div><div><h3>@item.DisplayName</h3><p class="room-url">@(item.Slug+"."+Site.TournamentDomain)</p></div><a class="text-action" href="@item.Url" aria-label="Open tournament site for @item.DisplayName">Open tournament site <span aria-hidden="true">→</span></a></article>
         }
         </div>
 

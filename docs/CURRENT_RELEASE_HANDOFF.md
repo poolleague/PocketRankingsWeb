@@ -9,13 +9,15 @@ Website stores no credentials, contact data, customer records, payments or entit
 
 ## Verified local acceptance (2026-12-22)
 
-- Release suite 14/14, no known vulnerable NuGet packages from configured advisory sources. Both standalone Compose manifests validated. The Production web service exposes no published host port and uses a dedicated app ingress, read-only runtime and independently encrypted key ring.
+- Release suite 15/15, no known vulnerable NuGet packages from configured advisory sources. Both standalone Compose manifests validated. The Production web service exposes no published host port and uses a dedicated app ingress, read-only runtime and independently encrypted key ring.
 - Production-mode Website, Account, Profile and Tournament exercised using temporary TLS on loopback and separate app-only networks and databases. The actual public Profile and Tournament roots, Account signup and login, and Website discovery, search and 24 + 7 pagination worked.
 - The Account additive migration preserved three existing installations with default-private catalog state. Verified authorized visibility, cross-Owner refusal, CSRF refusal, non-ready and invalid-origin/title denial, entitlement/access-disable withdrawal, public DTO minimization, and two protected database restores (Account owns the data).
 - Fixed-plan preview showed $5.99/month and $0.00 due, refused malformed coupon, tampered plan and missing CSRF, and did not echo a submitted coupon. A pre-restart antiforgery state remained valid after Website restart. During Account outage, the catalog returned 503 without stale content while home, checkout and pricing remained available.
 - Actual browser passed 1440x900, 390x844 and 844x390 across all six public pages, keyboard mobile navigation, catalog search and opening the Tournament site, checkout and Account Owner listing controls. No document overflow or script errors were observed.
 - Integrated local read load: 100/100 responses at eight concurrent requests, median 17 ms, p95 47 ms, maximum 51 ms. Host and production capacity are not inferred from this isolated result.
 
-Final local Website image manifest: sha256:f2ed20029f6d3c4a355980e36644625e457573406a7e81b1e988542b68345c7c.
+Final local Website image manifest: sha256:97be3b387ac3695d80bb55f776104f9aa2bfcd7aad702d1724edc0c93605416d.
 
 - Final mobile Lighthouse reports on home, tournament directory, pricing and checkout each scored 100 Performance, Accessibility, Best Practices and SEO. An initial generated checkout inline-style warning was removed without relaxing CSP; final Release and browser checks passed. The Windows Lighthouse launcher reported a temporary-directory cleanup error after producing some valid reports; no report runtime errors occurred.
+
+Private Sandbox accessibility review found a label-in-name mismatch on the brand and catalog links. The corrected visible-text accessible names and regression case are included in the final 15-case candidate.

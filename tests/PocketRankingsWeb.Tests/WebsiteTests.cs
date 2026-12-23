@@ -71,6 +71,19 @@ public sealed class WebsiteTests
         Assert.Throws<InvalidOperationException>(()=>Options("http://account.example.test"));
     }
 
+    [Fact]
+    public void CatalogAccessibleNamesIncludeVisibleLinkText()
+    {
+        var repository = new DirectoryInfo(AppContext.BaseDirectory);
+        while (repository is not null && !File.Exists(Path.Combine(repository.FullName,"PocketRankingsWeb.sln")))
+            repository = repository.Parent;
+        Assert.NotNull(repository);
+        var views = Path.Combine(repository!.FullName,"src","PocketRankingsWeb","Views");
+        var layout = File.ReadAllText(Path.Combine(views,"Shared","_Layout.cshtml"));
+        var catalog = File.ReadAllText(Path.Combine(views,"Tournaments","Index.cshtml"));
+        Assert.Contains("<a class=\"brand\" href=\"/\">",layout);
+        Assert.Contains("aria-label=\"Open tournament site for @item.DisplayName\">Open tournament site",catalog);
+    }
     private static SiteOptions Options(string account="https://account.example.test")
     {
         var config=new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>
