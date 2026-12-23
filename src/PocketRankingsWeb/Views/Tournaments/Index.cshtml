@@ -1,0 +1,23 @@
+@model TournamentDirectoryViewModel
+@inject SiteOptions Site
+@{ViewData["Title"]="Tournament directory";ViewData["Description"]="Browse publicly listed independent Pocket Rankings Tournament installations and find local competitions.";}
+<section class="container page-section">
+    <div class="directory-heading"><div><p class="kicker">Discover competition</p><h1>Tournament directory</h1><p class="lede">Find publicly listed Tournament installations. Open a venue's Tournament home to see its events, brackets and registration.</p></div><a class="button secondary" href="@Site.AccountTournaments">Manage my listing</a></div>
+    <form class="search-form" method="get" action="/tournaments" role="search">
+        <label for="search">Search tournaments by name or installation</label>
+        <div class="search-controls"><input id="search" name="q" type="search" value="@Model.Search" maxlength="80" placeholder="Search tournaments" /><button class="button" type="submit">Search</button>@if(Model.Search.Length>0){<a class="quiet-link" href="/tournaments">Clear</a>}</div>
+    </form>
+    @if(Model.Error is not null){<div class="notice" role="alert">@Model.Error</div>}
+    else if(!Model.Available){<div class="empty-state" role="status"><h2>Directory temporarily unavailable</h2><p>We could not confirm current listings. Please try again shortly.</p><a class="button" href="/tournaments">Try again</a></div>}
+    else if(Model.Entries.Count==0){<div class="empty-state"><h2>@(Model.Search.Length>0?"No matching tournaments":"No public tournaments listed yet")</h2><p>@(Model.Search.Length>0?"Try a different name or clear your search.":"Ready Tournament installations appear here when their Owner chooses to list them.")</p><a class="button secondary" href="@(Model.Search.Length>0?"/tournaments":Site.AccountTournaments)">@(Model.Search.Length>0?"Clear search":"Manage my tournaments")</a></div>}
+    else{
+        <div class="result-heading"><h2>Available installations</h2><span>@Model.Entries.Count listings on this page</span></div>
+        <div class="directory-grid">
+        @foreach(var item in Model.Entries){
+            <article class="directory-card"><div class="room-mark" aria-hidden="true">8</div><div><h3>@item.DisplayName</h3><p class="room-url">@(item.Slug+"."+Site.TournamentDomain)</p></div><a class="text-action" href="@item.Url" aria-label="Open tournament site for @item.DisplayName">Open tournament site <span aria-hidden="true">→</span></a></article>
+        }
+        </div>
+
+    }
+    @if(Model.NextCursor is not null){<div class="pagination"><a class="button secondary" asp-controller="Tournaments" asp-action="Index" asp-route-q="@Model.Search" asp-route-after="@Model.NextCursor">Next listings <span aria-hidden="true">→</span></a></div>}
+</section>

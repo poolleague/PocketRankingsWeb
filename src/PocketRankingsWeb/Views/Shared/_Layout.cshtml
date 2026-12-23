@@ -1,0 +1,54 @@
+@inject SiteOptions Site
+@{
+    var title=ViewData["Title"] as string ?? "Pool software for local competition";
+    var description=ViewData["Description"] as string ?? "Find pool tournaments, follow live brackets and build your player profile with Pocket Rankings.";
+    var path=Context.Request.Path.Value;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title · Pocket Rankings</title>
+    <meta name="description" content="@description" />
+    <meta name="theme-color" content="#163d32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+    <div class="nav-wrap">
+        <a class="brand" href="/"><span class="brand-ball" aria-hidden="true">8</span><span>Pocket<span class="brand-accent">Rankings</span></span></a>
+        <nav class="nav-desktop" aria-label="Main navigation">
+            <a class="@(path=="/"?"current":null)" aria-current="@(path=="/"?"page":null)" href="/">Home</a>
+            <a class="@(path=="/tournaments"?"current":null)" aria-current="@(path=="/tournaments"?"page":null)" href="/tournaments">Tournaments</a>
+            <a href="@Site.PlayerDirectory">Players</a>
+            <a class="@(path=="/pricing"?"current":null)" aria-current="@(path=="/pricing"?"page":null)" href="/pricing">Pricing</a>
+        </nav>
+        <div class="nav-actions"><a class="quiet-link" href="@Site.AccountLogin">Sign in</a><a class="button button-small" href="@Site.AccountSignup">Create Account</a></div>
+        <details class="mobile-menu">
+            <summary>Menu</summary>
+            <nav aria-label="Main navigation">
+                <a href="/" aria-current="@(path=="/"?"page":null)">Home</a>
+                <a href="/tournaments" aria-current="@(path=="/tournaments"?"page":null)">Tournaments</a>
+                <a href="@Site.PlayerDirectory">Players</a>
+                <a href="/pricing" aria-current="@(path=="/pricing"?"page":null)">Pricing</a>
+                <a href="@Site.AccountLogin">Sign in</a>
+                <a href="@Site.AccountSignup">Create Account</a>
+            </nav>
+        </details>
+    </div>
+</header>
+<main id="main">@RenderBody()</main>
+<footer class="footer">
+    <div class="container footer-grid">
+        <div><a class="brand footer-brand" href="/"><span class="brand-ball" aria-hidden="true">8</span><span>Pocket<span class="brand-accent">Rankings</span></span></a><p>Pool competition, close to home.</p></div>
+        <div><h2>Explore</h2><a href="/tournaments">Tournament directory</a><a href="@Site.PlayerDirectory">Player directory</a><a href="@Site.LeagueOrigin">Blair 8 Ball League</a></div>
+        <div><h2>Account</h2><a href="@Site.AccountLogin">Sign in</a><a href="@Site.AccountSignup">Create Account</a><a href="@Site.AccountTournaments">My Tournaments</a></div>
+        <div><h2>Resources</h2><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/help">Help &amp; support</a></div>
+    </div>
+    <div class="container footer-bottom">© @DateTime.UtcNow.Year Pocket Rankings</div>
+</footer>
+</body>
+</html>

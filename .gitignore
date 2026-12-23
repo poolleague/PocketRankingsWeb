@@ -1,16 +1,5 @@
-## .NET
-bin/
-obj/
-*.user
-*.suo
-.vs/
-appsettings.Development.json
-appsettings.*.local.json
-
-## Docker / secrets
+**/bin/
+**/obj/
 .env
-*.env
-
-## OS
-.DS_Store
-Thumbs.db
+*.user
+TestResults/

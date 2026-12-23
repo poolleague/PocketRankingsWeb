@@ -1,0 +1,26 @@
+@inject SiteOptions Site
+@{ ViewData["Title"]="Pool league, tournament and player tools"; }
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="kicker">For local pool communities</p>
+            <h1>Find your next<br />pool tournament.</h1>
+            <p class="lede">Find your next tournament, run the room and keep your player history together. Pocket Rankings brings pool players, organizers and local leagues into one product family.</p>
+            <div class="actions"><a class="button" href="/tournaments">Find a tournament <span aria-hidden="true">→</span></a><a class="button secondary" href="@Site.AccountSignup">Create free Account</a></div>
+            <p class="supporting">Public brackets and results are available without signing in.</p>
+        </div>
+        <div class="hero-photo"><img src="/images/pool-hall.webp" alt="An eight-ball rack on a green pool table in a warmly lit billiards room" width="1440" height="960" fetchpriority="high" /></div>
+    </div>
+</section>
+<section class="container section" aria-labelledby="products-title">
+    <div class="section-heading"><div><p class="kicker">The Pocket Rankings family</p><h2 id="products-title">Built for the way you play.</h2></div><p>Choose the tools you need for league night, tournament day or your personal record.</p></div>
+    <div class="product-grid">
+        <article class="product-card tournament-card"><h3>Tournaments</h3><p>Discover local events, register with your verified Account, follow brackets and track results.</p><a class="text-action" href="/tournaments">Explore tournaments <span aria-hidden="true">→</span></a></article>
+        <article class="product-card"><h3>Player Profiles</h3><p>Keep a record of your achievements and verified results. Manage your own public profile.</p><a class="text-action" href="@Site.PlayerDirectory">Find players <span aria-hidden="true">→</span></a></article>
+        <article class="product-card"><h3>Leagues</h3><p>Season schedules, live score sheets, standings and player performance for local leagues.</p><a class="text-action" href="@Site.LeagueOrigin">Visit Blair 8 Ball League <span aria-hidden="true">→</span></a></article>
+    </div>
+</section>
+<section class="container section organizer-section">
+    <div class="organizer-copy"><p class="kicker">For event organizers</p><h2>Your event. Your own Tournament home.</h2><p>Manage registrations, draws, match results and retained history through your installation. Keep the floor moving with straightforward organizer tools.</p><a class="button" href="/pricing">See organizer pricing <span aria-hidden="true">→</span></a></div>
+    <div class="intro-price"><span>Introductory organizer offer</span><strong>@TournamentPlan.PriceLabel<small>/ month</small></strong><p>Preview the plan today. Paid subscriptions and custom installation names will open when billing and provisioning are activated.</p><a href="/checkout" class="text-action">Preview checkout <span aria-hidden="true">→</span></a></div>
+</section>

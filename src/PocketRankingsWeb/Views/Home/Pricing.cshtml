@@ -1,0 +1,10 @@
+@inject SiteOptions Site
+@{ViewData["Title"]="Pricing";ViewData["Description"]="Free Pocket Rankings player Account and introductory Tournament organizer plan information.";}
+<section class="container page-section">
+    <div class="page-heading"><p class="kicker">Choose your access</p><h1>Simple community pricing.</h1><p class="lede">Browse and follow local competition freely, with an introductory plan for Tournament organizers.</p></div>
+    <div class="pricing-grid">
+        <article class="price-card"><h2>Player Account</h2><p>For anyone registering for a Tournament or managing their personal profile.</p><div class="price">$0 <small>/ month</small></div><ul class="feature-list"><li>Verified Account signup and login</li><li>Free-player Tournament registration</li><li>Player Profile access during included beta</li><li>Public tournament and results discovery</li></ul><a class="button secondary" href="@Site.AccountSignup">Create free Account</a></article>
+        <article class="price-card featured"><p class="kicker">Introductory offer</p><h2>Tournament organizer</h2><p>For independent competition hosts, rooms and community events.</p><div class="price">@TournamentPlan.PriceLabel <small>/ month</small></div><ul class="feature-list"><li>Independent Tournament installation</li><li>Event, registration, bracket and result tools</li><li>Owner access through verified Account</li><li>Public listing controls</li><li>Custom installation name when provisioning opens</li></ul><a class="button" href="/checkout">Preview plan</a><p class="supporting">Payments are not active. Checkout is a no-charge preview.</p></article>
+    </div>
+    <p class="page-note">Already have an installation? <a href="@Site.AccountTournaments">Manage My Tournaments</a> in Account.</p>
+</section>
