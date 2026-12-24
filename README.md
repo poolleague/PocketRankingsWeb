@@ -11,3 +11,5 @@ From the repository root, run `dotnet run --project src/PocketRankingsWeb` or `d
 Production hosting uses a protected mounted encrypted antiforgery key ring, exact trusted proxy and hostname allowlist, non-root immutable Website image, dedicated app-only ingress and no published app port. There is no Website database because this phase persists no customer or entitlement state. See [hosting](docs/PRODUCTION_HOSTING.md), [testing](docs/TESTING.md) and [release handoff](docs/CURRENT_RELEASE_HANDOFF.md).
 
 The original coming-soon page remains in Git history. The generated billiards photograph is an original decorative asset, optimized locally as WebP with no external fonts or image requests.
+
+Website 0.2.0 offers a fixed Account billing link after the $5.99 preview. The Account service manages test checkout, coupon validation and subscription ownership; Website remains independent and stores no billing data.

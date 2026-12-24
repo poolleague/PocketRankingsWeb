@@ -6,3 +6,7 @@
 - Added fixed HTTPS route and catalog response validation, no-store unavailable behavior, bounded catalog requests, secure CSRF and isolated Production-mode hosting.
 - Added an original optimized decorative photograph, local automated validation and GitHub Actions.
 - Website introduces no customer or entitlement database, live payment processing or public deployment.
+
+## 0.2.0
+
+- Link the Website's no-charge plan preview to authenticated Account billing using the existing fixed product origin.

@@ -67,6 +67,7 @@ public sealed class WebsiteTests
     public void ConfiguredProductLinksAreFixed()
     {
         Assert.Equal("https://account.example.test/Account/Signup",Options().AccountSignup);
+        Assert.Equal("https://account.example.test/Account/Billing",Options().AccountBilling);
         Assert.Equal("https://player.example.test/players",Options().PlayerDirectory);
         Assert.Throws<InvalidOperationException>(()=>Options("http://account.example.test"));
     }

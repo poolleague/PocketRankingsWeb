@@ -42,6 +42,7 @@ public sealed class SiteOptions
     public string AccountEmail=>AccountOrigin+"/Account/Email";
     public string AccountRecovery=>AccountOrigin+"/Account/ForgotPassword";
     public string AccountTournaments=>AccountOrigin+"/Account/Tournaments";
+    public string AccountBilling=>AccountOrigin+"/Account/Billing";
     public string PlayerDirectory=>PlayerProfileOrigin+"/players";
     public static bool ValidSlug(string? slug)=>slug is not null&&Regex.IsMatch(slug,"^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$",RegexOptions.CultureInvariant);
     public static bool ValidName(string? name)=>name is not null&&name.Trim().Length is >=2 and <=100&&!name.Any(char.IsControl)&&!name.Contains('<')&&!name.Contains('>');
