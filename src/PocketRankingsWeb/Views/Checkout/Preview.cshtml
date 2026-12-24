@@ -6,7 +6,7 @@
     <div class="panel order-summary"><h2>Tournament organizer introductory plan</h2>
         <dl><div><dt>Introductory monthly rate</dt><dd>@Model.IntroMonthlyPrice.ToString("$0.00",System.Globalization.CultureInfo.InvariantCulture)</dd></div><div class="total"><dt>Due today</dt><dd>@Model.DueToday.ToString("$0.00",System.Globalization.CultureInfo.InvariantCulture)</dd></div></dl>
         @if(Model.CouponEntered){<p>Your coupon entry was accepted for preview. Coupon validity and discounts will be determined when billing opens.</p>}
-        <p>No payment or installation was created. Create your free Pocket Rankings Account to get started.</p>
-        <div class="actions"><a class="button" href="@Site.AccountSignup">Create free Account</a><a class="button secondary" href="@Site.AccountLogin">Sign in</a></div>
+        <p>No payment or installation was created. Create your free Pocket Rankings Account or continue to authenticated billing to get started.</p>
+        <div class="actions"><a class="button" href="@Site.AccountBilling">Continue to Account billing</a><a class="button secondary" href="@Site.AccountSignup">Create free Account</a><a class="button secondary" href="@Site.AccountLogin">Sign in</a></div>
     </div><p><a href="/pricing">Return to pricing</a></p>
 </section>

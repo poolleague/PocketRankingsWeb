@@ -1,7 +1,7 @@
 # Current release handoff
 
-Working branch: `codex/website-tournament-catalog`, based on the separate Website coming-soon page branch.
-Version: 0.1.0 development candidate.
+Working branch: `codex/automated-billing-provisioning`, stacked on the Website catalog candidate.
+Version: 0.2.0 development candidate.
 
 This release implements actual responsive marketing navigation, Account signup/sign-in links, Player Profile and existing League discovery, a live Tournament catalog, introductory $5.99/month plan, optional coupon entry and an explicit no-charge checkout preview. Website validates every catalog destination again at the rendering boundary and never maps user input to a backend URL. Unavailable Account causes an explicit catalog unavailable state; other public pages remain operational.
 
@@ -27,3 +27,13 @@ Private Sandbox accessibility review found a label-in-name mismatch on the brand
 Website 0.1.0 and the three separate restricted-runtime product candidates completed a real private loopback-TLS rehearsal on the existing droplet. Verified fresh Account signup/sign-in, current catalog discovery, actual Player Profile/Tournament navigation, Organizer operations, mobile registration and privacy delivery. A private Account DB outage returned a clear catalog-unavailable state while the independent Website pricing and checkout stayed operational. All 60 remote loopback catalog requests succeeded (291 ms median, 1,397 ms p95, 1,596 ms max at six concurrent requests under tight test caps). The separate tunneled client 60-request load passed with 327/545/1,279 ms median/p95/max. The first cold directory request failed closed and recovered on warm-up. Include actual catalog and Organizer authentication checks in the public activation preflight.
 
 The final Website runtime commit fe418a8 corrected visible-text accessible names. Actual desktop and phone browser link navigation and no-charge checkout passed; repeated mobile Lighthouse home and catalog each reported 100 Performance, Accessibility, Best Practices and SEO. The populated catalog label-in-name audit passed. The Account login, Player Profile directory and Tournament public home also scored 100 across the four standard categories. All four products used separate test mounts and the private proxy had its own certificate directory, and the temporary remote Sandbox and local test resources were cleaned up. No public route was activated.
+
+## 0.2.0 Account billing handoff
+
+The fixed plan/no-charge preview retains the provider abstraction and offers a direct fixed link to /Account/Billing on the configured exact Account HTTPS origin. Account verifies the person, reserves the name, validates coupons, starts the isolated test provider and owns all subscriptions, refunds and provisioning. The user enters a coupon in Account billing; Website never passes the coupon as query text or persists it. Actual paid infrastructure and live provider activation remain gated.
+
+### Local acceptance (2026-12-23/24)
+
+- All 15 Release tests, dependency advisory scan and Production Compose/image build passed. Website no-charge preview links to the exact authenticated Account billing destination. The user re-enters any coupon in Account; Website never sends the coupon to Account in the URL.
+- Actual browser handoff passed at 1440x900, 390x844 and 844x390. Final checkout Lighthouse Performance, Accessibility, Best Practices and SEO each scored 100. Account database outage produced directory 503 with independent pricing and checkout still available; recovery restored directory and authenticated Account billing.
+- Final local Website image ID: `sha256:bb8ccee3d73df49a1e279f18f9a0f7074eeeb63adabcd29fb0be0f2dddcfed13`. This candidate is local only. Actual provider test-account acceptance, remote certification and public deployment are pending.
