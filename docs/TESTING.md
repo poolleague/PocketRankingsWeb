@@ -9,3 +9,5 @@ Website does not own a database, so test Account additive listing migration and 
 The final 0.1.0 candidate adds a label-in-name regression case for the brand and catalog links (15 Release tests total). In actual browser audits, verify the visible link wording is included in the accessible name, including catalog results populated with fictional listing data.
 
 0.2.0 checks the fixed /Account/Billing destination and no-charge preview. Integrated browser coverage enters the Account-owned test billing flow without placing a coupon or payment reference in the Website link.
+
+Version 0.2.1 targets `net10.0` in application and test projects and validates the pinned .NET 10 SDK, supported hosting-security APIs, Linux .NET 10 container, previous-candidate upgrade, encrypted session/antiforgery continuity, proxy spoofing, availability, responsive browser and protected recovery checks. Preserve the complete 15-case Release inventory.

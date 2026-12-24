@@ -1,5 +1,7 @@
 # Pocket Rankings — Website
 
+Runtime and test projects target .NET 10 LTS. The repository pins the .NET 10 SDK feature line in `global.json`; the official .NET 10 container can build the product without a host SDK installation.
+
 Independent public front door for Pocket Rankings. Visitors can discover Tournament installations explicitly listed by their Owners, browse to Player Profile, visit the existing Blair 8 Ball League, or create/sign in to an Account. The Website owns no player credentials, entitlement, competition data or payment records.
 
 The Tournament organizer introductory offer is $5.99 per month. Checkout is an explicit no-charge preview behind `IPaymentProvider`, with optional coupon entry; coupon redemption, subscription activation and installation provisioning remain separate approved phases.
