@@ -1,7 +1,7 @@
 # Current release handoff
 
-Working branch: `codex/automated-billing-provisioning`, stacked on the Website catalog candidate.
-Version: 0.2.0 development candidate.
+Working branch: `codex/dotnet10-upgrade`, stacked on the Account billing handoff candidate.
+Version: 0.2.1 development candidate.
 
 This release implements actual responsive marketing navigation, Account signup/sign-in links, Player Profile and existing League discovery, a live Tournament catalog, introductory $5.99/month plan, optional coupon entry and an explicit no-charge checkout preview. Website validates every catalog destination again at the rendering boundary and never maps user input to a backend URL. Unavailable Account causes an explicit catalog unavailable state; other public pages remain operational.
 
@@ -37,3 +37,13 @@ The fixed plan/no-charge preview retains the provider abstraction and offers a d
 - All 15 Release tests, dependency advisory scan and Production Compose/image build passed. Website no-charge preview links to the exact authenticated Account billing destination. The user re-enters any coupon in Account; Website never sends the coupon to Account in the URL.
 - Actual browser handoff passed at 1440x900, 390x844 and 844x390. Final checkout Lighthouse Performance, Accessibility, Best Practices and SEO each scored 100. Account database outage produced directory 503 with independent pricing and checkout still available; recovery restored directory and authenticated Account billing.
 - Final local Website image ID: `sha256:bb8ccee3d73df49a1e279f18f9a0f7074eeeb63adabcd29fb0be0f2dddcfed13`. This candidate is local only. Actual provider test-account acceptance, remote certification and public deployment are pending.
+
+## 0.2.1 .NET 10 LTS runtime upgrade
+
+- Release tests 15/15 passed on SDK 10.0.405. NuGet audit found no known vulnerable packages from configured sources. Both Compose manifests and the exact official Linux image build were validated. Final ASP.NET Core and .NET runtimes: 10.0.16; non-root UID 1654.
+- Replaced obsolete proxy-network and password-protected PKCS#12 loading APIs. The isolated public proxy accepted valid TLS requests; an untrusted peer supplying spoofed HTTPS forwarding received a 307 redirect. Public internal-path requests were refused, and authenticated mutation with missing CSRF was rejected.
+- The existing no-charge checkout form and its encrypted antiforgery state remained valid after migration, including the fixed Account billing handoff. Website has no database.
+- All four products passed 1440x900, 390x844 and 844x390 browser workflow checks. The bounded fictional Website catalog read test completed 60/60 at concurrency six (12.7 ms median, 28.1 ms p95, 29.6 ms maximum). Account database outage returned readiness/catalog 503 while independent Website pricing, Profile and Tournament remained available; restarting the database restored catalog access.
+- Final local image ID: `sha256:c2605089b8bdac9f7347e9a393f2cd2846f986ce57a32e295fe704a0e8a66258`. This upgrade has local Production-mode acceptance only. Actual remote certification and public promotion require approval of the changed candidate.
+
+The authenticated billing handoff and no-charge preview remained available on .NET 10. See the Platform readiness roadmap for the consolidated current audit evidence.
